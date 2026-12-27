@@ -87,17 +87,25 @@ mode_info:
 	puts	" KB",13,10,"   - Window Size: "
 	mov	ax,[ModeInfo + 6]
 	call	printdec_16
-	puts	" KB"
+	puts	" KB",13,10
 	mov	al,[ModeInfo + 28]
 	test	al,al
-	jz	.end
+	jz	.lfb0
 	puts	13,10,"   - "
 	mov	al,[ModeInfo + 26]
 	call	printdec_8
 	puts	" banks of "
 	mov	al,[ModeInfo + 28]
 	call	printdec_8
-	puts	" KB each"
+	puts	" KB each",13,10
+.lfb0:	puts	"   - Linear framebuffer "
+	test	byte [ModeInfo], 0x80
+	jnz	.lfb
+	puts	"not supported"
+	jmp	.end
+.lfb:	puts	"at 0x"
+	mov	eax,[ModeInfo + 40]
+	call	printhex_32
 .end:	puts	13,10,13,10
 	pop	si
 	pop	es
