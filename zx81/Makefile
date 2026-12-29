@@ -1,4 +1,4 @@
-all: hello.P xorshift_test.P lightsout81.P wallpaper.P mandala.P
+all: hello.P xorshift_test.P lightsout81.P wallpaper.P mandala.P dragon.P wagoners.P
 
 wallpaper.P: wallpaper.asm xorshift.asm
 	sjasm wallpaper.asm wallpaper.P
@@ -18,3 +18,5 @@ clean:
 xorshift_test.bin: xorshift.asm
 lightsout81.bin: xorshift.asm
 mandala.bin: xorshift.asm
+dragon.bin: xorshift.asm
+wagoners.bin: xorshift.asm
